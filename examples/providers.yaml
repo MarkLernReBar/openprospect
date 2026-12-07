@@ -1,0 +1,26 @@
+# Swap any search backend, crawler, judge, verifier, or sink without editing a skill.
+search:
+  provider: cassette           # cassette | quotebank | firecrawl | brave | serper | tavily | exa | searxng | mcp
+  dialect: auto                # auto | dialect_a | dialect_b
+  max_qps: 2.0
+
+fetch:
+  provider: cassette           # cassette | evidence-web | quotebank | firecrawl | playwright | httpx
+  page_bank: ./run/pages.sqlite
+  chunk_flush_size: 300
+  host_pace_seconds: 6.0
+
+judge:
+  provider: deterministic      # deterministic | jev | decision-spec | openai-compatible
+  model: pinned/v1
+  batch_size: 50
+
+verify:
+  dns: mail-oracle             # mail-oracle | mock
+  email: mock                  # mock | verifly | http-generic | off
+  phone: mock                  # mock | twilio-lookup | off
+  probe_catch_all_first: true
+
+sink:
+  working_store: ./run/ledger.sqlite
+  destination: sqlite          # sqlite | csv | jsonl | postgres | google-sheets

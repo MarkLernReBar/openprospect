@@ -1,0 +1,15 @@
+{
+  "name": "openprospect",
+  "version": "0.1.0",
+  "description": "OpenProspect: open-source, provider-agnostic B2B prospect research and enrichment plugin for AI agents with 8 progressive-disclosure skills, 10 stdio MCP tools, and strict proof guards.",
+  "author": {
+    "name": "Mark Lerner"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/MarkLernReBar/openprospect",
+  "skills": "./skills",
+  "rules": [
+    "./rules/openprospect.md"
+  ],
+  "mcpServers": "./mcp_config.json"
+}

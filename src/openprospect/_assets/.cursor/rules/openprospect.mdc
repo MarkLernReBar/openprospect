@@ -1,0 +1,18 @@
+---
+description: Provider-agnostic prospect research, list building, identity resolution, operational stack fingerprinting, verified channel recovery, and TAM enrichment rules.
+alwaysApply: false
+---
+
+# OpenProspect rules
+
+Apply these rules whenever researching companies, resolving identities, discovering decision-makers, recovering contact channels, fingerprinting operational software stacks, writing contact briefs, or running a TAM campaign with `openprospect`.
+
+1. **Emit the universal 6-status envelope.** Every atomic task emits one JSON `Envelope` with `status` in `resolved`, `not_found`, `held`, `insufficient_input`, `provider_failure`, or `budget_exhausted`. Validate outputs with `openprospect validate-envelope` or the MCP tool `openprospect_validate_envelope`.
+2. **Never collapse `provider_failure` into `not_found`.** Transport errors, HTTP 403 or 429 responses, CAPTCHA challenges, rate limits, and timeouts are retryable outages, never negative findings.
+3. **Read contracts at call time.** Read `icp_contract.yaml` and `providers.yaml` when each task runs. Never hardcode vendor APIs, client names, or numeric floors inside skills or prompts.
+4. **Auto-probe search dialects once per provider.** Compile semantic `QueryIntent` objects via `openprospect_compile_query` into Dialect A (operators) or Dialect B (3 to 7 lowercase bag-of-words tokens, domain stem first).
+5. **Bank pages once and fingerprint stacks deterministically.** Reuse `PageBank` across stages, stamp archive snapshots `historical_archive`, and detect operational software via `openprospect_fingerprint_stack` on retained HTML, links, and Markdown instead of guessing from prose.
+6. **Respect `source_policy` and catch-all honesty.** Under `first_party_only`, reject third-party pattern directories. Pre-probe Null-MX and catch-all domains before spending verification credits. Never label a catch-all address `verified`.
+7. **Zero fabrication and zero forced-fill.** Emit `held` or partial `slots_filled` when public evidence is thin. Keep proxy estimates in `estimated_value` with `confidence < 0.60`, never in `value`.
+8. **Enforce two-key binding and refusal memory.** Require at least 1 `authoritative_filing` edge or 2 independent non-authoritative edges on `IdentifierSpine`, and persist every rejection as a `RefusalReceipt`.
+9. **Load merge-only and report from live readbacks.** Strip nulls after union-fill, bisect failed rows, ledger every delete with double guards, and render executive reports strictly from `SinkPort.read_rows`.

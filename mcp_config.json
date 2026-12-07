@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "openprospect": {
+      "command": "python3",
+      "args": ["-m", "openprospect.mcp_server"],
+      "env": {
+        "PYTHONPATH": "${PLUGIN_ROOT}/src",
+        "OPENPROSPECT_PROVIDERS": "${OPENPROSPECT_PROVIDERS:-}"
+      }
+    }
+  }
+}

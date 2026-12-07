@@ -1,0 +1,53 @@
+# Frozen run contract. Read at call time; never copy thresholds into prompts or scripts.
+campaign: acme-regional-operators
+entity_noun: operator
+universe_axis: open_web        # registry | crm_backbone | paid_file | open_web
+source_policy: first_party_only # first_party_only | allow_pattern_directories
+target_count: 500
+
+hard_gates:
+  business_model:
+    qualify: Independent B2B service operator managing its own commercial accounts.
+    exclude: [directory, marketplace, franchise_parent, media, software_vendor, individual]
+  sizing_metric:
+    field: active_units
+    role: filter               # filter (eliminates below min) | correlate (shapes tier only)
+    min: 10
+    max_plausible: 5000
+    nouns: [units, locations, facilities, vehicles, doors]
+  geographies: [US, CA]
+  not_in_crm: true
+
+thresholds:
+  fetch_screen: 0.15
+  adopt_domain: 0.85
+  same_entity: 0.85
+  person_at_firm: 0.75
+  anecdote_safety: 0.85
+
+contacts:
+  decision_maker_titles:
+    - Owner
+    - President
+    - Chief Executive Officer
+    - CEO
+    - Founder
+    - Managing Director
+    - General Manager
+    - VP Operations
+    - Operations Manager
+  accept_catch_all: false
+  require_same_page_name_and_title: true
+
+never_infer:
+  - hq_city_from_operating_market
+  - email_from_single_sample_pattern
+  - title_without_source_url
+  - sizing_metric_from_revenue
+
+meters:
+  max_fetches: 5000
+  max_judge_usd: 15.0
+  max_prose_usd: 25.0
+  max_verify_credits: 2000
+  max_work_seconds: 14400
